@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Small experiments in knowing yourself honestly</title>
+<meta name="description" content="Short self-experiments that show the gap between what you say about yourself and what you actually choose. No sign-up. Nothing leaves your browser.">
+<meta property="og:title" content="Small experiments in knowing yourself honestly">
+<meta property="og:description" content="Short self-experiments that show the gap between what you say and what you choose. Take one, then compare with a friend.">
+<meta property="og:type" content="website">
+<!-- SITE ADDRESS: add once known, e.g.
+<link rel="canonical" href="https://SITE.pages.dev/">
+<meta property="og:url" content="https://SITE.pages.dev/">
+-->
+<meta name="theme-color" content="#f6f1e9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Shared look: keep identical across every page on the site ===== */
+:root{
+  --bg:#f6f1e9; --paper:#fffdf9; --ink:#1f1a17; --muted:#6f655c; --line:#e4dacd;
+  --accent:#c4532d; --accent-soft:#f3dccf; --green:#2f5d50; --green-soft:#d9e6df;
+  --gold:#b8862b; --gold-soft:#f2e5c7; --plum:#6b4a6e; --plum-soft:#e8dcea; --grey-soft:#ebe6df;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:28px 20px 64px;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--accent);font-weight:600}
+h2{font-size:clamp(24px,6vw,30px);line-height:1.15}
+h3{font-size:20px;line-height:1.25}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.stack>*+*{margin-top:16px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* buttons */
+.btn{appearance:none;border:0;cursor:pointer;font:600 16px Inter,sans-serif;border-radius:999px;padding:16px 26px;background:var(--ink);color:var(--paper);transition:transform .12s ease,background .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:#000}
+.btn.accent{background:var(--accent)}
+.btn.accent:hover{background:#a9441f}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.block{width:100%}
+.link{background:none;border:0;color:var(--muted);font:500 14.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+.link:hover{color:var(--ink)}
+
+/* intro */
+.steps{list-style:none;border-top:1px solid var(--line);margin-top:8px}
+.steps li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.steps b{font-family:Fraunces,serif;font-size:22px;color:var(--accent);line-height:1;min-width:20px}
+.pairs{display:flex;flex-wrap:wrap;gap:8px}
+.pair{font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.pair i{font-style:normal;color:var(--accent);margin:0 4px}
+
+/* top bar: back, progress, count */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.back{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted);width:32px;height:32px;border-radius:50%}
+.back:hover{background:var(--grey-soft);color:var(--ink)}
+.prog{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s ease}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+
+/* big single card + three stacked choices (Part 1 style) */
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:44px 28px;text-align:center;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(60,40,20,.25);margin:8px 0 24px}
+.vname{font-size:clamp(34px,9vw,44px)}
+.vdesc{color:var(--muted);margin-top:10px;font-size:17px}
+.c3{display:grid;gap:10px}
+.c3 button{appearance:none;cursor:pointer;border-radius:16px;padding:16px 18px;font:600 16px Inter,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;display:flex;justify-content:space-between;align-items:center;transition:all .15s}
+.c3 button span{font-weight:400;color:var(--muted);font-size:13.5px}
+.c3 button:hover{border-color:var(--ink)}
+.c3 button.sel{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.c3 button.sel span{color:#cfc6bc}
+.hint{text-align:center;margin-top:18px}
+
+/* scenario + A/B options (Part 2 style) */
+.scenario{font-family:Fraunces,Georgia,serif;font-size:clamp(21px,5.4vw,25px);line-height:1.35;font-weight:400;margin-bottom:26px}
+.opts{display:grid;gap:12px}
+.opt{appearance:none;cursor:pointer;text-align:left;border-radius:18px;padding:20px;font:500 16.5px/1.45 Inter,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);transition:all .15s;display:flex;gap:14px;align-items:flex-start}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt .lt{font-family:Fraunces,serif;font-weight:600;color:var(--accent);font-size:18px;line-height:1.3}
+.opt.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.sel .lt{color:#fff}
+.torn{text-align:center;margin-top:14px}
+
+/* between-parts screen */
+.bridge{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* results */
+.hero{background:var(--ink);color:var(--paper);border-radius:28px;padding:34px 26px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero .kicker{color:#e9a98f}
+.hero h2{color:var(--paper);font-size:clamp(30px,8vw,40px)}
+.hero p{color:#d8cfc5}
+.hero .gapline{margin-top:18px;padding-top:16px;border-top:1px solid #3a332e;font-size:15px}
+.hero .gapline b{color:#fff}
+section{margin-top:36px}
+section>h3{margin-bottom:6px}
+section>.muted{margin-bottom:14px}
+.bucket{border-radius:var(--r);padding:20px;margin-top:12px;border:1px solid transparent}
+.bucket h4{font:600 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.bucket p.d{font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14.5px}
+.tag small{font-weight:400;color:var(--muted);margin-left:6px;font-size:12px}
+/* five bucket colours, in the order: strongest, hidden, gap, mixed, absent */
+.b-green{background:var(--green-soft)} .b-green h4{color:var(--green)}
+.b-gold{background:var(--gold-soft)} .b-gold h4{color:var(--gold)}
+.b-accent{background:var(--accent-soft)} .b-accent h4{color:var(--accent)}
+.b-plum{background:var(--plum-soft)} .b-plum h4{color:var(--plum)}
+.b-grey{background:var(--grey-soft)} .b-grey h4{color:var(--muted)}
+
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px 18px}
+.row{display:grid;grid-template-columns:112px 1fr 66px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600}
+.bar{height:10px;background:var(--grey-soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--green)}
+.claim{font-size:11.5px;text-align:center;padding:3px 0;border-radius:999px;font-weight:600}
+.cl2{background:var(--ink);color:var(--paper)}
+.cl1{background:var(--gold-soft);color:#7a5a1c}
+.cl0{background:var(--grey-soft);color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+
+.tension{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:10px}
+.tension .vs{font-family:Fraunces,serif;font-size:19px;font-weight:600}
+.tension .vs i{font-style:normal;color:var(--accent);margin:0 8px}
+.tension p{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+.prompts{list-style:none;counter-reset:p}
+.prompts li{counter-increment:p;padding:16px 0 16px 42px;border-bottom:1px solid var(--line);position:relative;font-family:Fraunces,serif;font-size:18.5px;line-height:1.4}
+.prompts li::before{content:counter(p);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+
+.share{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px}
+.share input{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin:6px 0 14px;color:var(--ink)}
+.share input:focus{outline:none;border-color:var(--ink)}
+.share .preview{font-size:14.5px;background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:14px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14.5px;opacity:0;transition:all .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+.compare{background:var(--green);color:#fff;border-radius:24px;padding:28px 24px}
+.compare .kicker{color:#bfe0d3}
+.compare h3{color:#fff;font-size:24px}
+.compare .big{font-family:Fraunces,serif;font-size:56px;line-height:1;margin:14px 0 4px}
+.compare p{color:#dcebe5}
+.compare .diff{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:14.5px}
+.compare .diff b{color:#fff;display:block;font-weight:600;margin-bottom:6px;font-family:Fraunces,serif;font-size:16px}
+.compare .tags .tag{background:#fff;color:var(--ink)}
+
+footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--muted)}
+@media (min-width:600px){ main{padding-top:56px} }
+/* ===== Page-specific CSS goes below this line ===== */
+.tools{display:grid;gap:14px;margin-top:8px}
+.tool{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:26px 24px;box-shadow:0 1px 0 var(--line),0 18px 40px -28px rgba(60,40,20,.25);transition:transform .15s,border-color .15s}
+.tool:hover{border-color:var(--ink);transform:translateY(-2px)}
+.tool .kicker{margin-bottom:8px}
+.tool h2{font-size:clamp(24px,6.5vw,30px)}
+.tool p{color:var(--muted);margin-top:6px;font-size:15.5px}
+.tool .go{display:inline-block;margin-top:14px;font-weight:600;color:var(--accent)}
+.promise{list-style:none;border-top:1px solid var(--line);margin-top:28px}
+.promise li{padding:12px 0;border-bottom:1px solid var(--line);font-size:14.5px;color:var(--muted)}
+.promise b{color:var(--ink);font-weight:600}
+</style>
+</head>
+<body>
+<main>
+  <div class="fade stack">
+    <p class="kicker">Small self-experiments</p>
+    <h1>What you say about yourself, and what you actually <em>choose</em>.</h1>
+    <p class="muted" style="font-size:17.5px">Each of these takes a few minutes. You answer honestly, the tool shows you the gap, and you can send it to a friend to see where you'd make the same call.</p>
+  </div>
+
+  <!-- Add each new tool as one <a class="tool"> block, newest first. -->
+  <div class="tools">
+    <a class="tool fade" href="/shoulds/">
+      <p class="kicker">About 4 minutes · 16 shoulds</p>
+      <h2>Should or Want?</h2>
+      <p>You carry a lot of shoulds. Find out which you'd keep if nobody was watching, and whose voice the others are in.</p>
+      <span class="go">Take it →</span>
+    </a>
+    <a class="tool fade" href="/values">
+      <p class="kicker">About 5 minutes · 24 hard choices</p>
+      <h2>Mine or Admired?</h2>
+      <p>Everyone admires honesty, kindness and freedom. Find out which values you actually live, and which you only admire from a distance.</p>
+      <span class="go">Take it →</span>
+    </a>
+  </div>
+
+  <ul class="promise">
+    <li><b>No sign-up.</b> Just open one and start.</li>
+    <li><b>Nothing leaves your browser.</b> Your answers aren't stored on any server.</li>
+    <li><b>Compare if you want to.</b> Your share link carries your results, so a friend can see how you differ.</li>
+  </ul>
+
+  <footer>Small tools about knowing yourself honestly</footer>
+</main>
+</body>
+</html>

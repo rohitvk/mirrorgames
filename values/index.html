@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mine or Admired? · Which of your values are actually yours</title>
+<meta name="description" content="Everyone agrees good values are good. A 5-minute experiment that shows which ones you actually live, and which you only admire from a distance.">
+<meta property="og:title" content="Mine or Admired?">
+<meta property="og:description" content="Everyone agrees good values are good. Which ones are actually yours? 5 minutes, 24 hard choices.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#f6f1e9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f1e9; --paper:#fffdf9; --ink:#1f1a17; --muted:#6f655c; --line:#e4dacd;
+  --accent:#c4532d; --accent-soft:#f3dccf; --green:#2f5d50; --green-soft:#d9e6df;
+  --gold:#b8862b; --gold-soft:#f2e5c7; --plum:#6b4a6e; --plum-soft:#e8dcea; --grey-soft:#ebe6df;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:28px 20px 64px;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--accent);font-weight:600}
+h2{font-size:clamp(24px,6vw,30px);line-height:1.15}
+h3{font-size:20px;line-height:1.25}
+p{color:var(--ink)}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.stack>*+*{margin-top:16px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.btn{appearance:none;border:0;cursor:pointer;font:600 16px Inter,sans-serif;border-radius:999px;padding:16px 26px;background:var(--ink);color:var(--paper);transition:transform .12s ease,background .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:#000}
+.btn.accent{background:var(--accent)}
+.btn.accent:hover{background:#a9441f}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.block{width:100%}
+.link{background:none;border:0;color:var(--muted);font:500 14.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+.link:hover{color:var(--ink)}
+
+/* intro */
+.steps{list-style:none;border-top:1px solid var(--line);margin-top:8px}
+.steps li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.steps b{font-family:Fraunces,serif;font-size:22px;color:var(--accent);line-height:1;min-width:20px}
+.pairs{display:flex;flex-wrap:wrap;gap:8px}
+.pair{font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.pair i{font-style:normal;color:var(--accent);margin:0 4px}
+
+/* top bar */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.back{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted);width:32px;height:32px;border-radius:50%}
+.back:hover{background:var(--grey-soft);color:var(--ink)}
+.prog{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s ease}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+
+/* value card */
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:44px 28px;text-align:center;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(60,40,20,.25);margin:8px 0 24px}
+.vname{font-size:clamp(34px,9vw,44px)}
+.vdesc{color:var(--muted);margin-top:10px;font-size:17px}
+.c3{display:grid;gap:10px}
+.c3 button{appearance:none;cursor:pointer;border-radius:16px;padding:16px 18px;font:600 16px Inter,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;display:flex;justify-content:space-between;align-items:center;transition:all .15s}
+.c3 button span{font-weight:400;color:var(--muted);font-size:13.5px}
+.c3 button:hover{border-color:var(--ink)}
+.c3 button.sel{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.c3 button.sel span{color:#cfc6bc}
+.hint{text-align:center;margin-top:18px}
+
+/* dilemma */
+.scenario{font-family:Fraunces,Georgia,serif;font-size:clamp(21px,5.4vw,25px);line-height:1.35;font-weight:400;margin-bottom:26px}
+.opts{display:grid;gap:12px}
+.opt{appearance:none;cursor:pointer;text-align:left;border-radius:18px;padding:20px 20px;font:500 16.5px/1.45 Inter,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);transition:all .15s;display:flex;gap:14px;align-items:flex-start}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt .lt{font-family:Fraunces,serif;font-weight:600;color:var(--accent);font-size:18px;line-height:1.3}
+.opt.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.sel .lt{color:#fff}
+.torn{text-align:center;margin-top:14px}
+
+/* bridge */
+.bridge{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* results */
+.hero{background:var(--ink);color:var(--paper);border-radius:28px;padding:34px 26px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero .kicker{color:#e9a98f}
+.hero h2{color:var(--paper);font-size:clamp(30px,8vw,40px)}
+.hero p{color:#d8cfc5}
+.hero .gapline{margin-top:18px;padding-top:16px;border-top:1px solid #3a332e;font-size:15px}
+.hero .gapline b{color:#fff}
+section{margin-top:36px}
+section>h3{margin-bottom:6px}
+section>.muted{margin-bottom:14px}
+.bucket{border-radius:var(--r);padding:20px;margin-top:12px;border:1px solid transparent}
+.bucket h4{font:600 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.bucket p.d{font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14.5px}
+.tag small{font-weight:400;color:var(--muted);margin-left:6px;font-size:12px}
+.b-core{background:var(--green-soft)} .b-core h4{color:var(--green)}
+.b-quiet{background:var(--gold-soft)} .b-quiet h4{color:var(--gold)}
+.b-distance{background:var(--accent-soft)} .b-distance h4{color:var(--accent)}
+.b-situational{background:var(--plum-soft)} .b-situational h4{color:var(--plum)}
+.b-notyours{background:var(--grey-soft)} .b-notyours h4{color:var(--muted)}
+
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px 18px}
+.row{display:grid;grid-template-columns:112px 1fr 66px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600}
+.bar{height:10px;background:var(--grey-soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--green)}
+.claim{font-size:11.5px;text-align:center;padding:3px 0;border-radius:999px;font-weight:600}
+.cl2{background:var(--ink);color:var(--paper)}
+.cl1{background:var(--gold-soft);color:#7a5a1c}
+.cl0{background:var(--grey-soft);color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+
+.tension{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:10px}
+.tension .vs{font-family:Fraunces,serif;font-size:19px;font-weight:600}
+.tension .vs i{font-style:normal;color:var(--accent);margin:0 8px}
+.tension p{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+.prompts{list-style:none;counter-reset:p}
+.prompts li{counter-increment:p;padding:16px 0 16px 42px;border-bottom:1px solid var(--line);position:relative;font-family:Fraunces,serif;font-size:18.5px;line-height:1.4}
+.prompts li::before{content:counter(p);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+
+.share{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px}
+.share input{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin:6px 0 14px;color:var(--ink)}
+.share input:focus{outline:none;border-color:var(--ink)}
+.share .preview{font-size:14.5px;background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:14px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14.5px;opacity:0;transition:all .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+.compare{background:var(--green);color:#fff;border-radius:24px;padding:28px 24px}
+.compare .kicker{color:#bfe0d3}
+.compare h3{color:#fff;font-size:24px}
+.compare .big{font-family:Fraunces,serif;font-size:56px;line-height:1;margin:14px 0 4px}
+.compare p{color:#dcebe5}
+.compare .diff{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:14.5px}
+.compare .diff b{color:#fff;display:block;font-weight:600;margin-bottom:6px;font-family:Fraunces,serif;font-size:16px}
+.compare .tags .tag{background:#fff;color:var(--ink)}
+
+footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12.5px;color:var(--muted)}
+@media (min-width:600px){ main{padding-top:56px} }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+/* ---------- data ---------- */
+const VALUES = [
+  ["honesty","Honesty","Saying the true thing, even when it costs you."],
+  ["kindness","Kindness","Protecting how other people feel."],
+  ["loyalty","Loyalty","Standing by your people, no matter what."],
+  ["fairness","Fairness","Same rules for everyone, your people included."],
+  ["freedom","Freedom","Keeping your time and your options open."],
+  ["commitment","Commitment","Choosing something and staying with it."],
+  ["ambition","Ambition","Building more, reaching higher."],
+  ["contentment","Contentment","Being at peace with what you already have."],
+  ["adventure","Adventure","The new, the unknown, the slightly risky."],
+  ["security","Security","Safety nets, plans, predictability."],
+  ["independence","Independence","Handling life on your own terms."],
+  ["closeness","Closeness","Letting people in and leaning on them."],
+  ["generosity","Generosity","Giving your time, money and energy."],
+  ["boundaries","Boundaries","Protecting your own limits and needs."],
+  ["discipline","Discipline","Doing what you planned, even when you don't feel like it."],
+  ["spontaneity","Spontaneity","Following the moment wherever it goes."]
+].map(([id,name,desc])=>({id,name,desc}));
+const VI = Object.fromEntries(VALUES.map((v,i)=>[v.id,i]));
+const N = id => VALUES[VI[id]].name;
+
+const D = [
+ {a:"honesty",b:"kindness",q:"A friend shows you the business plan they're about to quit their job for. You can see a serious flaw. They're glowing.",A:"Tell them about the flaw, clearly, now.",B:"Encourage them. They'll work out the details."},
+ {a:"loyalty",b:"fairness",q:"Your close friend is up for a promotion against a colleague you know is better. Your manager asks for your honest opinion.",A:"Back your friend.",B:"Recommend the stronger colleague."},
+ {a:"freedom",b:"commitment",q:"Two months in with someone, and it's good. They ask if you want to be exclusive. Part of you still wonders who else is out there.",A:"Not yet. Keep it open a little longer.",B:"Yes. Choose this and see where it goes."},
+ {a:"ambition",b:"contentment",q:"You're offered a bigger role: more money, more status, and noticeably longer hours. Your life right now feels good.",A:"Take it.",B:"Stay where you are."},
+ {a:"adventure",b:"security",q:"You've saved enough for a house deposit. You could also spend it on a year travelling through places you've never been.",A:"Book the year away.",B:"Put down the deposit."},
+ {a:"independence",b:"closeness",q:"You're having a rough week. A close friend notices and asks what's wrong.",A:"Say you're fine and handle it yourself.",B:"Tell them everything and let them help."},
+ {a:"generosity",b:"boundaries",q:"A friend asks you to help them move house on your only free day in three weeks.",A:"Help them move.",B:"Say no and keep the day."},
+ {a:"discipline",b:"spontaneity",q:"Saturday morning. The plan was a long run and meal prep. Friends text: road trip, leaving in an hour.",A:"Stick to the plan.",B:"Grab a bag and go."},
+ {a:"honesty",b:"loyalty",q:"Your best friend asks you to tell their partner they were with you last night. They weren't.",A:"Refuse to lie for them.",B:"Cover for them, then talk to them privately."},
+ {a:"kindness",b:"boundaries",q:"Someone you know who is struggling calls late at night, for the fourth time this week. You have an early start.",A:"Pick up and stay on as long as they need.",B:"Let it ring and text that you'll call tomorrow."},
+ {a:"fairness",b:"generosity",q:"Group dinner. You had a salad and water; everyone else had steak and wine. Someone says, “Let's just split it equally.”",A:"Suggest everyone pays for what they had.",B:"Split it. It's fine."},
+ {a:"freedom",b:"security",q:"You have a steady salaried job you're good at. Going freelance would give you control of your time, with irregular income.",A:"Go freelance.",B:"Keep the steady job."},
+ {a:"ambition",b:"closeness",q:"A career-defining project lands in the same month your partner or closest friend needs you around more than usual.",A:"Give the project everything.",B:"Scale the project back and be there."},
+ {a:"contentment",b:"adventure",q:"Your life is comfortable: a good routine, good people. You're offered two years in a new country.",A:"Stay. This life is enough.",B:"Go."},
+ {a:"commitment",b:"spontaneity",q:"You promised to help a friend with something on Saturday. On Friday night you're invited to something rare and exciting on the same day.",A:"Keep your promise.",B:"Ask to reschedule and go."},
+ {a:"discipline",b:"kindness",q:"You've finally set tonight aside for the thing you've been putting off for weeks. A friend calls, feeling low, and wants company.",A:"Keep the evening and offer to see them tomorrow.",B:"Drop it and go to them."},
+ {a:"discipline",b:"closeness",q:"Your partner wants a slow Sunday in bed together. Sunday is when you plan your week and work out.",A:"Keep the routine.",B:"Stay in bed together."},
+ {a:"independence",b:"loyalty",q:"Your family expects you to stay close and help with their plans. You want a life on your own terms, far away.",A:"Go your own way.",B:"Stay and be there for them."},
+ {a:"independence",b:"security",q:"Your parents offer to pay your rent for a year so you can save. It comes with opinions about your choices.",A:"Decline and pay your own way.",B:"Accept. The safety net is worth it."},
+ {a:"honesty",b:"ambition",q:"Final interview for a job you really want. They ask about a skill you only half have. Claiming it confidently would probably get you the job.",A:"Be honest about the gap.",B:"Claim it and learn it fast."},
+ {a:"fairness",b:"boundaries",q:"Extra work lands on your team and is split evenly. You're already stretched thin; others aren't.",A:"Take your equal share.",B:"Say you can't take on more."},
+ {a:"generosity",b:"freedom",q:"Your sibling asks you to look after their kid every weekend for the next three months.",A:"Say yes.",B:"Offer to help now and then, and keep your weekends."},
+ {a:"commitment",b:"adventure",q:"You're six months into a year-long commitment (a course, a role, a project). An exciting opening appears somewhere new, but only if you leave now.",A:"Finish what you started.",B:"Leave and take it."},
+ {a:"contentment",b:"spontaneity",q:"You've planned a perfect quiet evening at home. A friend texts: last-minute concert tickets, leaving in 20 minutes.",A:"Stay in. Tonight is already perfect.",B:"Shoes on, out the door."}
+];
+
+const BUCKETS = {
+  core:{t:"Truly yours",d:"You claim these, and you keep choosing them when they cost you something. This is the real you."},
+  quiet:{t:"Yours more than you admit",d:"You didn't claim these, but your choices keep picking them. Others may notice them in you before you do."},
+  distance:{t:"Admired from a distance",d:"You believe in these, but when they clash with something else, they tend to lose. That's not hypocrisy. It tells you something about yourself."},
+  situational:{t:"Depends on the day",d:"These win sometimes and lose sometimes. Context decides, and sometimes you can't decide."},
+  notyours:{t:"Honestly not yours",d:"Good values, just not yours. Knowing that is a kind of freedom: you can stop pretending."}
+};
+const CLAIM_LABEL = ["Not mine","Admire","That's me"];
+
+/* ---------- state ---------- */
+let S = fresh();
+let shared = null;
+function fresh(){return {screen:"intro",claims:Array(16).fill(null),choices:Array(24).fill(null),order:[],flip:[],si:0,di:0,name:""};}
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $app = document.getElementById("app");
+
+function go(screen){S.screen=screen;render();window.scrollTo({top:0,behavior:"instant"});}
+function start(){const keepName=S.name;S=fresh();S.name=keepName;S.order=shuffle(24);S.flip=Array.from({length:24},()=>Math.random()<.5);go("sort");}
+
+/* ---------- scoring ---------- */
+function compute(claims,choices){
+  const wins=Array(16).fill(0),apps=Array(16).fill(0),torn=Array(16).fill(0),tens=[];
+  D.forEach((d,i)=>{
+    const c=choices[i],ia=VI[d.a],ib=VI[d.b];
+    if(c==="t"){torn[ia]++;torn[ib]++;tens.push(i);return;}
+    if(c!=="a"&&c!=="b")return;
+    apps[ia]++;apps[ib]++; c==="a"?wins[ia]++:wins[ib]++;
+  });
+  const rows=VALUES.map((v,i)=>{
+    const lived=apps[i]?wins[i]/apps[i]:.5, claim=claims[i]??1;
+    let bucket;
+    if(claim>=1&&lived<=.34) bucket="distance";
+    else if(lived>=.66) bucket=claim===2?"core":"quiet";
+    else if(claim===0) bucket="notyours";
+    else bucket="situational";
+    return {...v,i,lived,claim,wins:wins[i],apps:apps[i],torn:torn[i],bucket};
+  });
+  const sorted=[...rows].sort((x,y)=>y.lived-x.lived||y.claim-x.claim||x.torn-y.torn);
+  let top=sorted.filter(r=>r.lived>=.66).slice(0,3);
+  if(top.length<3) top=sorted.slice(0,3);
+  return {rows,sorted,tens,top};
+}
+
+/* ---------- screens ---------- */
+function rIntro(){
+  return `<div class="fade stack">
+    <p class="kicker">A 5-minute self-experiment</p>
+    <h1>Everyone admires honesty, kindness and freedom. Which ones are actually <em>yours</em>?</h1>
+    <p class="muted" style="font-size:17.5px">Good values often fight each other. Your real values aren't the ones you admire. They're the ones that win when two good things can't both have their way.</p>
+    <div class="pairs">
+      <span class="pair">Honesty<i>vs</i>Kindness</span><span class="pair">Freedom<i>vs</i>Commitment</span>
+      <span class="pair">Ambition<i>vs</i>Peace</span><span class="pair">Loyalty<i>vs</i>Fairness</span>
+    </div>
+    <ul class="steps">
+      <li><b>1</b><div><strong>Say it.</strong> <span class="muted">Sort 16 values into “that's me”, “I admire it”, or “not really mine”.</span></div></li>
+      <li><b>2</b><div><strong>Live it.</strong> <span class="muted">Make 24 hard calls between two good things. Go with your gut.</span></div></li>
+      <li><b>3</b><div><strong>See the gap.</strong> <span class="muted">What you claim vs what you choose, and the balances you're still working out.</span></div></li>
+    </ul>
+    <div style="padding-top:8px"><button class="btn accent block" onclick="start()">Find out what's actually mine →</button></div>
+    <p class="small muted" style="text-align:center">About 5 minutes · No sign-up · Nothing leaves your browser</p>
+  </div>${foot()}`;
+}
+
+function bar(i,total){return `<div class="top"><button class="back" aria-label="Back" onclick="back()">←</button><div class="prog"><i style="width:${i/total*100}%"></i></div><span class="count">${Math.min(i+1,total)}/${total}</span></div>`;}
+
+function rSort(){
+  const v=VALUES[S.si],cur=S.claims[S.si];
+  const b=(c,l,s)=>`<button class="${cur===c?"sel":""}" onclick="claim(${c})">${l}<span>${s}</span></button>`;
+  return `${bar(S.si,16)}
+  <p class="kicker">Part 1 · What you say</p>
+  <div class="vcard fade" key="${S.si}"><h2 class="vname">${v.name}</h2><p class="vdesc">${v.desc}</p></div>
+  <div class="c3">${b(2,"That's me","I live this")}${b(1,"I admire it","Respect it, not sure I live it")}${b(0,"Not really mine","Good, just not me")}</div>
+  <p class="hint small muted">“Admire” isn't a downgrade. Only you will see this.</p>`;
+}
+function claim(c){S.claims[S.si]=c; if(S.si<15){S.si++;render();} else go("bridge");}
+
+function rBridge(){
+  return `<div class="bridge fade stack">
+    <p class="kicker">Part 2 · What you do</p>
+    <h1>Saying it is easy. Now let's see what <em>wins</em>.</h1>
+    <p class="muted" style="font-size:17px">Next come 24 situations where two good values can't both win. Choose what you'd <strong>actually</strong> do, not what you'd want to be seen doing.</p>
+    <p class="muted" style="font-size:17px">If you'd genuinely be stuck, say so. That counts as an answer too.</p>
+    <div style="padding-top:10px"><button class="btn accent block" onclick="S.di=0;go('dilemma')">I'm ready</button></div>
+    <button class="link" onclick="S.si=15;go('sort')">← back to sorting</button>
+  </div>`;
+}
+
+function rDilemma(){
+  const idx=S.order[S.di],d=D[idx],cur=S.choices[idx];
+  const o=S.flip[idx]?[["b",d.B],["a",d.A]]:[["a",d.A],["b",d.B]];
+  return `${bar(S.di,24)}
+  <p class="kicker">Part 2 · What you do</p>
+  <div class="fade" key="${S.di}">
+    <p class="scenario">${d.q}</p>
+    <div class="opts">
+      ${o.map(([k,t],j)=>`<button class="opt ${cur===k?"sel":""}" onclick="pick('${k}')"><span class="lt">${"AB"[j]}</span><span>${t}</span></button>`).join("")}
+    </div>
+    <div class="torn"><button class="link" onclick="pick('t')">${cur==="t"?"✓ ":""}Honestly, I'd be stuck. Both matter too much.</button></div>
+  </div>`;
+}
+function pick(k){const idx=S.order[S.di];S.choices[idx]=k;
+  if(S.di<23){S.di++;setTimeout(render,120);} else setTimeout(()=>go("results"),150);
+  document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",b.getAttribute("onclick")===`pick('${k}')`));
+}
+function back(){
+  if(S.screen==="sort"){ if(S.si>0){S.si--;render();} else go("intro"); }
+  else if(S.screen==="dilemma"){ if(S.di>0){S.di--;render();} else go("bridge"); }
+}
+
+/* ---------- results ---------- */
+function encode(){return S.claims.join("")+S.choices.join("");}
+function shareLink(){
+  const base=location.href.split("#")[0];
+  let h="p="+encode(); if(S.name.trim()) h+="&n="+encodeURIComponent(S.name.trim().slice(0,30));
+  return base+"#"+h;
+}
+function shareText(R){
+  const top=R.top.map(r=>r.name).join(", ");
+  const dist=R.rows.filter(r=>r.bucket==="distance").map(r=>r.name);
+  return `I took “Mine or Admired?”.\nValues I actually live: ${top}.\nValues I only admire from a distance: ${dist.length?dist.slice(0,3).join(", "):"none, apparently 😌"}.\nFind out yours, and see how we compare → ${shareLink()}`;
+}
+
+function bucketsHTML(R,ownerYou=true){
+  return ["core","quiet","distance","situational","notyours"].map(k=>{
+    const items=R.rows.filter(r=>r.bucket===k).sort((x,y)=>y.lived-x.lived);
+    if(!items.length) return "";
+    return `<div class="bucket b-${k}"><h4>${BUCKETS[k].t}</h4>${ownerYou?`<p class="d">${BUCKETS[k].d}</p>`:""}
+      <div class="tags">${items.map(r=>`<span class="tag">${r.name}${ownerYou?`<small>chose it ${r.wins}/${r.apps||0}</small>`:""}</span>`).join("")}</div></div>`;
+  }).join("");
+}
+
+function rResults(){
+  const R=compute(S.claims,S.choices);
+  const saidNotLived=R.rows.filter(r=>r.claim===2&&r.lived<=.34).sort((a,b)=>a.lived-b.lived);
+  const quiet=R.rows.filter(r=>r.bucket==="quiet");
+  let gap="";
+  if(saidNotLived.length){const g=saidNotLived[0];gap=`You said <b>“that's me”</b> to <b>${g.name}</b>, but when it was up against something else you chose it only <b>${g.wins} of ${g.apps}</b> times.`;}
+  else if(quiet.length){gap=`You undersold yourself on <b>${quiet[0].name}</b>. You didn't claim it, but you chose it <b>${quiet[0].wins} of ${quiet[0].apps}</b> times.`;}
+  else gap=`What you say and what you choose line up unusually well. That's rarer than it sounds.`;
+
+  const chart=R.sorted.map(r=>`<div class="row"><span class="nm">${r.name}</span><div class="bar"><i style="width:${Math.round(r.lived*100)}%;background:${r.lived>=.66?"var(--green)":r.lived<=.34?"var(--accent)":"var(--gold)"}"></i></div><span class="claim cl${r.claim}">${CLAIM_LABEL[r.claim]}</span></div>`).join("");
+
+  const tens=R.tens.map(i=>{const d=D[i];return `<div class="tension"><div class="vs">${N(d.a)}<i>↔</i>${N(d.b)}</div><p>${d.q}</p></div>`;}).join("");
+
+  // reflection prompts
+  const P=[];
+  const dist=R.rows.filter(r=>r.bucket==="distance");
+  if(dist.length) P.push(`What would it take to actually live <em>${dist[0].name.toLowerCase()}</em>? Or is it time to let it be someone else's value?`);
+  if(quiet.length) P.push(`Who in your life noticed your <em>${quiet[0].name.toLowerCase()}</em> before you did?`);
+  if(R.tens.length){const d=D[R.tens[0]];P.push(`Think of the last time <em>${N(d.a).toLowerCase()}</em> and <em>${N(d.b).toLowerCase()}</em> pulled at you in real life. What did you end up doing, and how did it feel?`);}
+  P.push(`Your top lived value is <em>${R.top[0].name.toLowerCase()}</em>. What has it cost you, and would you pay that again?`);
+  const ny=R.rows.filter(r=>r.bucket==="notyours");
+  if(ny.length) P.push(`Is there someone you've judged for lacking <em>${ny[0].name.toLowerCase()}</em>, a value you've just admitted isn't yours either?`);
+
+  return `<div class="fade">
+    <div class="hero">
+      <p class="kicker">Your lived values</p>
+      <h2>${R.top.map(r=>r.name).join(" · ")}</h2>
+      <p style="margin-top:10px">These are the values that won when something else good was on the line.</p>
+      <p class="gapline">${gap}</p>
+    </div>
+
+    ${shared?compareHTML(R):""}
+
+    <section><h3>Where each value landed</h3><p class="muted small">Based on what you said compared with what you chose.</p>${bucketsHTML(R)}</section>
+
+    <section><h3>Say vs do</h3><p class="muted small">The bar shows how often you chose each value when it competed with another. The label shows what you claimed.</p>
+      <div class="chart">${chart}</div>
+      <div class="legend"><span><b style="color:var(--green)">●</b> Usually chose it</span><span><b style="color:var(--gold)">●</b> Sometimes</span><span><b style="color:var(--accent)">●</b> Rarely chose it</span></div>
+    </section>
+
+    ${R.tens.length?`<section><h3>Balances you're still working out</h3><p class="muted small">You felt both of these should win, but in the moment you couldn't hold them together. Usually that's down to limits in your situation, not a flaw in you.</p>${tens}</section>`:`<section><h3>Balances you're still working out</h3><p class="muted small">You never said you were stuck, so you made a call every time. Either you know yourself well, or some of those were harder than you let on. Worth a second look.</p></section>`}
+
+    <section><h3>Sit with these</h3><ul class="prompts">${P.slice(0,4).map(p=>`<li>${p}</li>`).join("")}</ul></section>
+
+    <section class="share">
+      <h3>Share it, or send it to someone you're curious about</h3>
+      <p class="muted small" style="margin:6px 0 10px">Your link carries your results so they can compare after they take it. Nothing is stored on any server.</p>
+      <label class="small muted" for="nm">Your first name (optional)</label>
+      <input id="nm" maxlength="30" placeholder="e.g. Aanya" value="${esc(S.name)}" oninput="S.name=this.value;document.getElementById('pv').textContent=shareText(compute(S.claims,S.choices))">
+      <div class="preview" id="pv">${esc(shareText(R))}</div>
+      <div class="btnrow"><button class="btn" onclick="copyText()">Copy text</button><button class="btn ghost" onclick="nativeShare()">Share link</button></div>
+    </section>
+
+    <div style="text-align:center;margin-top:28px"><button class="link" onclick="start()">Retake from the beginning</button></div>
+  </div>${foot()}`;
+}
+
+function compareHTML(R){
+  const them=shared, TR=compute(them.claims,them.choices);
+  let same=0,both=0;const diffs=[];
+  D.forEach((d,i)=>{const a=S.choices[i],b=them.choices[i];if(a==="t"||b==="t")return;both++;a===b?same++:diffs.push(i);});
+  const pct=both?Math.round(same/both*100):0;
+  const sharedTop=R.top.filter(r=>TR.top.some(t=>t.id===r.id)).map(r=>r.name);
+  const nm=them.name?esc(them.name):"They";
+  const pick3=shuffle(diffs.length).slice(0,3).map(k=>diffs[k]);
+  return `<section class="compare" style="margin-top:0">
+    <p class="kicker">You & ${them.name?esc(them.name):"your match"}</p>
+    <h3>You made the same call on</h3>
+    <div class="big">${pct}%</div><p>of the dilemmas you both answered.</p>
+    ${sharedTop.length?`<p style="margin-top:14px">Lived values you share:</p><div class="tags" style="margin-top:8px">${sharedTop.map(n=>`<span class="tag">${n}</span>`).join("")}</div>`:`<p style="margin-top:14px">Your top lived values don't overlap. ${nm} leads with <b>${TR.top.map(r=>r.name).join(", ")}</b>. That's more interesting than it is worrying.</p>`}
+    ${pick3.length?`<p style="margin-top:18px">Conversation starters, from where you disagreed:</p>${pick3.map(i=>{const d=D[i];const t=c=>c==="a"?d.A:d.B;return `<div class="diff"><b>${d.q}</b>You: ${t(S.choices[i])}<br>${nm}: ${t(them.choices[i])}</div>`;}).join("")}`:""}
+  </section>`;
+}
+
+function rShared(){
+  const R=compute(shared.claims,shared.choices);
+  const nm=shared.name?esc(shared.name):"Someone";
+  return `<div class="fade stack">
+    <p class="kicker">Mine or Admired?</p>
+    <h1>${nm} found out which values are actually <em>theirs</em>.</h1>
+    <div class="hero" style="margin:8px 0 0">
+      <p class="kicker">${shared.name?nm+"'s":"Their"} lived values</p>
+      <h2>${R.top.map(r=>r.name).join(" · ")}</h2>
+    </div>
+    ${bucketsHTML(R,false)}
+    <p class="muted" style="font-size:17px">Take it yourself (about 5 minutes) and see where you two make the same call, and where you'd argue.</p>
+    <button class="btn accent block" onclick="start()">See how we compare →</button>
+    <p class="small muted" style="text-align:center">No sign-up · Nothing leaves your browser</p>
+  </div>${foot()}`;
+}
+
+function foot(){return `<footer>Mine or Admired? · a small tool about knowing yourself honestly</footer>`;}
+
+/* ---------- share helpers ---------- */
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800);}
+async function copyText(){
+  const txt=shareText(compute(S.claims,S.choices));
+  try{await navigator.clipboard.writeText(txt);toast("Copied. Paste it anywhere.");}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copied");}catch(_){toast("Couldn't copy. Select the text above.");}ta.remove();}
+}
+async function nativeShare(){
+  const url=shareLink();
+  if(navigator.share){try{await navigator.share({title:"Mine or Admired?",text:"Which of your values are actually yours? Here are mine:",url});}catch(e){}}
+  else{try{await navigator.clipboard.writeText(url);toast("Link copied");}catch(e){prompt("Copy this link:",url);}}
+}
+
+/* ---------- router ---------- */
+function render(){
+  const m={intro:rIntro,sort:rSort,bridge:rBridge,dilemma:rDilemma,results:rResults,shared:rShared}[S.screen];
+  $app.innerHTML=m();
+}
+function parseHash(){
+  const h=new URLSearchParams(location.hash.slice(1)),p=h.get("p");
+  if(!p||!/^[012]{16}[abt]{24}$/.test(p))return null;
+  return {name:(h.get("n")||"").slice(0,30),claims:[...p.slice(0,16)].map(Number),choices:[...p.slice(16)]};
+}
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(S.screen==="sort"&&["1","2","3"].includes(e.key))claim(3-Number(e.key));
+  if(S.screen==="dilemma"){const idx=S.order[S.di],f=S.flip[idx];
+    if(e.key==="1"||e.key.toLowerCase()==="a")pick(f?"b":"a");
+    if(e.key==="2"||e.key.toLowerCase()==="b")pick(f?"a":"b");}
+  if(e.key==="Backspace"||e.key==="ArrowLeft")back();
+});
+shared=parseHash();
+if(shared){S.screen="shared";history.replaceState(null,"",location.pathname+location.search);}
+render();
+</script>
+</body>
+</html>

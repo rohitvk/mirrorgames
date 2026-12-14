@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Should or Want? · Which of your shoulds are actually yours</title>
+<meta name="description" content="You carry a lot of shoulds. A 4-minute experiment that shows which ones would survive if nobody was watching, and whose voice the others are in.">
+<meta property="og:title" content="Should or Want?">
+<meta property="og:description" content="You carry a lot of shoulds. How many would you keep if nobody would ever know? 4 minutes, 16 shoulds.">
+<meta property="og:type" content="website">
+<!-- SITE ADDRESS: add once known, e.g.
+<link rel="canonical" href="https://SITE.pages.dev/shoulds/">
+<meta property="og:url" content="https://SITE.pages.dev/shoulds/">
+-->
+<meta name="theme-color" content="#f6f1e9">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,400;1,9..144,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Shared look: keep identical across every page on the site ===== */
+:root{
+  --bg:#f6f1e9; --paper:#fffdf9; --ink:#1f1a17; --muted:#6f655c; --line:#e4dacd;
+  --accent:#c4532d; --accent-soft:#f3dccf; --green:#2f5d50; --green-soft:#d9e6df;
+  --gold:#b8862b; --gold-soft:#f2e5c7; --plum:#6b4a6e; --plum-soft:#e8dcea; --grey-soft:#ebe6df;
+  --r:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink)}
+body{font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;-webkit-font-smoothing:antialiased;min-height:100vh}
+main{max-width:560px;margin:0 auto;padding:28px 20px 64px;min-height:100vh;display:flex;flex-direction:column}
+h1,h2,h3,.serif{font-family:Fraunces,Georgia,serif;font-weight:600;letter-spacing:-.01em}
+h1{font-size:clamp(30px,8vw,42px);line-height:1.1}
+h1 em,h2 em{font-style:italic;color:var(--accent);font-weight:600}
+h2{font-size:clamp(24px,6vw,30px);line-height:1.15}
+h3{font-size:20px;line-height:1.25}
+.muted{color:var(--muted)}
+.small{font-size:13.5px}
+.kicker{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.stack>*+*{margin-top:16px}
+.fade{animation:fade .35s ease both}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* buttons */
+.btn{appearance:none;border:0;cursor:pointer;font:600 16px Inter,sans-serif;border-radius:999px;padding:16px 26px;background:var(--ink);color:var(--paper);transition:transform .12s ease,background .2s;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+.btn:active{transform:scale(.97)}
+.btn:hover{background:#000}
+.btn.accent{background:var(--accent)}
+.btn.accent:hover{background:#a9441f}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--paper)}
+.btn.block{width:100%}
+.link{background:none;border:0;color:var(--muted);font:500 14.5px Inter,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:8px}
+.link:hover{color:var(--ink)}
+
+/* intro */
+.steps{list-style:none;border-top:1px solid var(--line);margin-top:8px}
+.steps li{display:flex;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.steps b{font-family:Fraunces,serif;font-size:22px;color:var(--accent);line-height:1;min-width:20px}
+.pairs{display:flex;flex-wrap:wrap;gap:8px}
+.pair{font-size:13.5px;padding:6px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line)}
+.pair i{font-style:normal;color:var(--accent);margin:0 4px}
+
+/* top bar: back, progress, count */
+.top{display:flex;align-items:center;gap:12px;margin-bottom:28px}
+.back{background:none;border:0;font-size:22px;cursor:pointer;color:var(--muted);width:32px;height:32px;border-radius:50%}
+.back:hover{background:var(--grey-soft);color:var(--ink)}
+.prog{flex:1;height:5px;background:var(--line);border-radius:9px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--accent);border-radius:9px;transition:width .3s ease}
+.count{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
+
+/* big single card + three stacked choices (Part 1 style) */
+.vcard{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:44px 28px;text-align:center;box-shadow:0 1px 0 var(--line),0 18px 40px -24px rgba(60,40,20,.25);margin:8px 0 24px}
+.vname{font-size:clamp(34px,9vw,44px)}
+.vdesc{color:var(--muted);margin-top:10px;font-size:17px}
+.c3{display:grid;gap:10px}
+.c3 button{appearance:none;cursor:pointer;border-radius:16px;padding:16px 18px;font:600 16px Inter,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);text-align:left;display:flex;justify-content:space-between;align-items:center;transition:all .15s}
+.c3 button span{font-weight:400;color:var(--muted);font-size:13.5px}
+.c3 button:hover{border-color:var(--ink)}
+.c3 button.sel{border-color:var(--ink);background:var(--ink);color:var(--paper)}
+.c3 button.sel span{color:#cfc6bc}
+.hint{text-align:center;margin-top:18px}
+
+/* scenario + A/B options (Part 2 style) */
+.scenario{font-family:Fraunces,Georgia,serif;font-size:clamp(21px,5.4vw,25px);line-height:1.35;font-weight:400;margin-bottom:26px}
+.opts{display:grid;gap:12px}
+.opt{appearance:none;cursor:pointer;text-align:left;border-radius:18px;padding:20px;font:500 16.5px/1.45 Inter,sans-serif;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);transition:all .15s;display:flex;gap:14px;align-items:flex-start}
+.opt:hover{border-color:var(--accent);transform:translateY(-1px)}
+.opt .lt{font-family:Fraunces,serif;font-weight:600;color:var(--accent);font-size:18px;line-height:1.3}
+.opt.sel{background:var(--accent);border-color:var(--accent);color:#fff}
+.opt.sel .lt{color:#fff}
+.torn{text-align:center;margin-top:14px}
+
+/* between-parts screen */
+.bridge{flex:1;display:flex;flex-direction:column;justify-content:center}
+
+/* results */
+.hero{background:var(--ink);color:var(--paper);border-radius:28px;padding:34px 26px;margin-bottom:28px;position:relative;overflow:hidden}
+.hero .kicker{color:#e9a98f}
+.hero h2{color:var(--paper);font-size:clamp(30px,8vw,40px)}
+.hero p{color:#d8cfc5}
+.hero .gapline{margin-top:18px;padding-top:16px;border-top:1px solid #3a332e;font-size:15px}
+.hero .gapline b{color:#fff}
+section{margin-top:36px}
+section>h3{margin-bottom:6px}
+section>.muted{margin-bottom:14px}
+.bucket{border-radius:var(--r);padding:20px;margin-top:12px;border:1px solid transparent}
+.bucket h4{font:600 13px Inter,sans-serif;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.bucket p.d{font-size:14.5px;color:var(--muted);margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:8px}
+.tag{background:var(--paper);border-radius:999px;padding:7px 14px;font-weight:600;font-size:14.5px}
+.tag small{font-weight:400;color:var(--muted);margin-left:6px;font-size:12px}
+/* five bucket colours, in the order: strongest, hidden, gap, mixed, absent */
+.b-green{background:var(--green-soft)} .b-green h4{color:var(--green)}
+.b-gold{background:var(--gold-soft)} .b-gold h4{color:var(--gold)}
+.b-accent{background:var(--accent-soft)} .b-accent h4{color:var(--accent)}
+.b-plum{background:var(--plum-soft)} .b-plum h4{color:var(--plum)}
+.b-grey{background:var(--grey-soft)} .b-grey h4{color:var(--muted)}
+
+.chart{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:8px 18px}
+.row{display:grid;grid-template-columns:112px 1fr 66px;gap:12px;align-items:center;padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.row:last-child{border-bottom:0}
+.row .nm{font-weight:600}
+.bar{height:10px;background:var(--grey-soft);border-radius:9px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:9px;background:var(--green)}
+.claim{font-size:11.5px;text-align:center;padding:3px 0;border-radius:999px;font-weight:600}
+.cl2{background:var(--ink);color:var(--paper)}
+.cl1{background:var(--gold-soft);color:#7a5a1c}
+.cl0{background:var(--grey-soft);color:var(--muted)}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12.5px;color:var(--muted);margin:10px 2px 0}
+
+.tension{background:var(--paper);border:1px solid var(--line);border-radius:var(--r);padding:18px 20px;margin-top:10px}
+.tension .vs{font-family:Fraunces,serif;font-size:19px;font-weight:600}
+.tension .vs i{font-style:normal;color:var(--accent);margin:0 8px}
+.tension p{font-size:14.5px;color:var(--muted);margin-top:4px}
+
+.prompts{list-style:none;counter-reset:p}
+.prompts li{counter-increment:p;padding:16px 0 16px 42px;border-bottom:1px solid var(--line);position:relative;font-family:Fraunces,serif;font-size:18.5px;line-height:1.4}
+.prompts li::before{content:counter(p);position:absolute;left:0;top:16px;width:28px;height:28px;border-radius:50%;background:var(--accent-soft);color:var(--accent);font:600 14px Inter,sans-serif;display:flex;align-items:center;justify-content:center}
+
+.share{background:var(--paper);border:1px solid var(--line);border-radius:24px;padding:24px 22px}
+.share input{width:100%;font:16px Inter,sans-serif;padding:14px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);margin:6px 0 14px;color:var(--ink)}
+.share input:focus{outline:none;border-color:var(--ink)}
+.share .preview{font-size:14.5px;background:var(--bg);border-radius:14px;padding:14px 16px;margin-bottom:14px;color:var(--muted);white-space:pre-wrap;word-break:break-word}
+.btnrow{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%) translateY(20px);background:var(--ink);color:var(--paper);padding:12px 20px;border-radius:999px;font-size:14.5px;opacity:0;transition:all .25s;pointer-events:none;z-index:9}
+.toast.on{opacity:1;transform:translateX(-50%)}
+
+.compare{background:var(--green);color:#fff;border-radius:24px;padding:28px 24px}
+.compare .kicker{color:#bfe0d3}
+.compare h3{color:#fff;font-size:24px}
+.compare .big{font-family:Fraunces,serif;font-size:56px;line-height:1;margin:14px 0 4px}
+.compare p{color:#dcebe5}
+.compare .diff{background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;margin-top:10px;font-size:14.5px}
+.compare .diff b{color:#fff;display:block;font-weight:600;margin-bottom:6px;font-family:Fraunces,serif;font-size:16px}
+.compare .tags .tag{background:#fff;color:var(--ink)}
+
+footer{margin-top:auto;padding-top:40px;text-align:center;font-size:12.5px;color:var(--muted)}
+footer a{color:var(--muted)}
+@media (min-width:600px){ main{padding-top:56px} }
+/* ===== Page-specific CSS goes below this line ===== */
+.should-chip{display:inline-block;font:600 13px Inter,sans-serif;letter-spacing:.02em;padding:7px 14px;border-radius:999px;background:var(--paper);border:1px solid var(--line);margin-bottom:14px}
+.vcard.slim{padding:32px 24px}
+.vcard.slim .vname{font-size:clamp(28px,7.5vw,36px)}
+.row.src{grid-template-columns:150px 1fr 34px}
+.row.src .n{text-align:right;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:600}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<div class="toast" id="toast"></div>
+<script>
+const TOOL={name:"Should or Want?"};
+
+/* ---------- data ---------- */
+const SH=[
+ ["exercise","Exercise more","Move your body regularly, and properly.","If nobody could ever see your body, your fitness or your step count, and nobody ever asked, would you still exercise?"],
+ ["productive","Be productive","Get something useful done every day.","Imagine a week where nobody sees your output and nothing falls behind. Would you still make every day count?"],
+ ["family","Call home more","Stay in regular touch with family.","If your family would never notice how often you called, and nobody would ever ask, would you still call as often?"],
+ ["health","Look after yourself","Sleep, check-ups, the basics.","If nobody would ever know whether you skipped the check-up or stayed up late, would you still look after the basics?"],
+ ["read","Read more","Books, not just feeds.","If you could never mention a book you'd read, to anyone, ever, would you still read as much?"],
+ ["save","Save money","Put something aside every month.","If nobody would ever see your savings or ask about them, would you still put money aside?"],
+ ["home","Own a home","A place of your own, eventually.","If renting for life carried no judgement from anyone at all, would you still want to own?"],
+ ["settle","Settle down","A partner, a home, a plan.","If nobody, not family and not friends, ever asked when you're settling down, would you still want to?"],
+ ["climb","Keep climbing","The next title, the next raise.","If your title and pay were invisible to everyone you know, would you still push for the next step?"],
+ ["reply","Always reply fast","Be reachable, don't keep people waiting.","If nobody could ever tell how quickly you replied, would you still answer right away?"],
+ ["side","Build something","A project beyond the day job.","If you could never post about it or mention it, would you still build it?"],
+ ["travel","Travel more","See the world while you can.","If you could never share a photo or a story from a trip, would you still travel as much?"],
+ ["give","Give back","Time or money for others.","If nobody would ever know you'd given your time or money, would you still give it?"],
+ ["tidy","Keep a tidy home","Clean, ordered, guest-ready.","If no guest would ever visit and nobody would ever see it, would you still keep it this tidy?"],
+ ["social","Be more social","Go out, keep up with people.","If nobody would ever notice you'd stayed in, would you still say yes to plans?"],
+ ["learn","Keep upskilling","Courses, certificates, growth.","If you could never put it on a CV or a profile, would you still learn it?"]
+].map(([id,name,desc,test])=>({id,name,desc,test}));
+const NS=SH.length;
+const SRC=[["Family","Parents, relatives"],["Culture & community","What's expected where you grew up"],["Work & career","Bosses, peers, the industry"],["Friends & feeds","People you follow or compare with"],["An older me","A goal you set years ago"],["Not sure","Can't place it"]];
+const TEST_LABEL={k:"would still do it",d:"would let it go",u:"isn't sure"};
+const BUCKETS={
+  green:{t:"Truly yours",d:"You feel these, and you'd keep them with nobody watching. These aren't pressure. They're values."},
+  gold:{t:"Not a should, a want",d:"You don't feel pushed to do these, yet you'd do them anyway. Nothing to carry here. This is just you."},
+  accent:{t:"Borrowed",d:"These feel like rules, but they don't survive the empty room. That doesn't make you lazy. Someone else's voice is doing the work."},
+  plum:{t:"Still deciding",d:"You couldn't say either way. Worth noticing which of these you'd miss."},
+  grey:{t:"Already let go",d:"Not a should for you, and you wouldn't do it anyway. Good to know you can stop feeling vaguely bad about it."}
+};
+const CLAIM_LABEL=["Not mine","Sometimes","Feel it"];
+
+/* ---------- state ---------- */
+let S=fresh(); let shared=null;
+function fresh(){return {screen:"intro",claims:Array(NS).fill(null),tests:Array(NS).fill(null),src:Array(NS).fill(null),order:[],flip:[],bl:[],si:0,di:0,qi:0,name:""};}
+function shuffle(n){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const $app=document.getElementById("app");
+function go(screen){S.screen=screen;render();window.scrollTo({top:0,behavior:"instant"});}
+function start(){const keep=S.name;S=fresh();S.name=keep;S.order=shuffle(NS);S.flip=Array.from({length:NS},()=>Math.random()<.5);go("say");}
+const borrowed=(claims,tests)=>SH.map((_,i)=>i).filter(i=>claims[i]>=1&&tests[i]==="d");
+
+/* ---------- scoring ---------- */
+function compute(claims,tests,src){
+  const rows=SH.map((s,i)=>{
+    const claim=claims[i]??1,test=tests[i]??"u";
+    let bucket;
+    if(test==="u") bucket="plum";
+    else if(test==="k") bucket=claim>=1?"green":"gold";
+    else bucket=claim>=1?"accent":"grey";
+    return {...s,i,claim,test,src:bucket==="accent"?src[i]:null,bucket};
+  });
+  const felt=rows.filter(r=>r.claim>=1), kept=felt.filter(r=>r.test==="k");
+  const bor=rows.filter(r=>r.bucket==="accent").sort((a,b)=>b.claim-a.claim);
+  const srcCount=SRC.map((_,k)=>bor.filter(r=>r.src===k).length);
+  return {rows,felt,kept,bor,srcCount,wants:rows.filter(r=>r.bucket==="gold"),unsure:rows.filter(r=>r.bucket==="plum")};
+}
+function headline(R){return R.felt.length?`${R.kept.length} of ${R.felt.length} are really yours`:`You barely run on shoulds`;}
+
+/* ---------- screens ---------- */
+function rIntro(){
+  return `<div class="fade stack">
+    <p class="kicker">A 4-minute self-experiment</p>
+    <h1>You carry a lot of shoulds. How many would you keep if <em>nobody</em> was watching?</h1>
+    <p class="muted" style="font-size:17.5px">Some shoulds are real values. Others are other people's voices that moved in and never left. The simplest way to tell them apart: imagine nobody would ever know.</p>
+    <div class="pairs"><span class="pair">Be productive</span><span class="pair">Call home more</span><span class="pair">Settle down</span><span class="pair">Save money</span></div>
+    <ul class="steps">
+      <li><b>1</b><div><strong>Say it.</strong> <span class="muted">Mark which of 16 common shoulds you feel.</span></div></li>
+      <li><b>2</b><div><strong>Test it.</strong> <span class="muted">Ask each one: would you still, if nobody would ever know?</span></div></li>
+      <li><b>3</b><div><strong>Trace it.</strong> <span class="muted">For the ones that fail, notice whose voice it is.</span></div></li>
+    </ul>
+    <div style="padding-top:8px"><button class="btn accent block" onclick="start()">Find out which are mine →</button></div>
+    <p class="small muted" style="text-align:center">About 4 minutes · No sign-up · Nothing leaves your browser</p>
+  </div>${foot()}`;
+}
+function bar(i,total){return `<div class="top"><button class="back" aria-label="Back" onclick="back()">←</button><div class="prog"><i style="width:${i/total*100}%"></i></div><span class="count">${Math.min(i+1,total)}/${total}</span></div>`;}
+
+function rSay(){
+  const s=SH[S.si],cur=S.claims[S.si];
+  const b=(c,l,t)=>`<button class="${cur===c?"sel":""}" onclick="claim(${c})">${l}<span>${t}</span></button>`;
+  return `${bar(S.si,NS)}
+  <p class="kicker">Part 1 · What you feel</p>
+  <div class="vcard fade"><h2 class="vname">${s.name}</h2><p class="vdesc">${s.desc}</p></div>
+  <div class="c3">${b(2,"I feel this one","It nags at me")}${b(1,"Sometimes","Now and then")}${b(0,"Not really mine","Doesn't bother me")}</div>
+  <p class="hint small muted">Feeling a should isn't the same as doing it. Only you will see this.</p>`;
+}
+function claim(c){S.claims[S.si]=c; if(S.si<NS-1){S.si++;render();} else go("bridge1");}
+
+function rBridge1(){
+  return `<div class="bridge fade stack">
+    <p class="kicker">Part 2 · The empty-room test</p>
+    <h1>Now imagine <em>nobody</em> would ever know.</h1>
+    <p class="muted" style="font-size:17px">For each should, picture this: nobody sees whether you do it, and nobody ever asks. Not family, not friends, not your feed.</p>
+    <p class="muted" style="font-size:17px">Answer for the life you have, not the one you'd like to be seen having. “Not sure” counts as an answer.</p>
+    <div style="padding-top:10px"><button class="btn accent block" onclick="S.di=0;go('test')">I'm ready</button></div>
+    <button class="link" onclick="S.si=NS-1;go('say')">← back to Part 1</button>
+  </div>`;
+}
+
+function rTest(){
+  const idx=S.order[S.di],s=SH[idx],cur=S.tests[idx];
+  const o=S.flip[idx]?[["d","No, I'd probably let it go."],["k","Yes, I'd still do it."]]:[["k","Yes, I'd still do it."],["d","No, I'd probably let it go."]];
+  return `${bar(S.di,NS)}
+  <p class="kicker">Part 2 · The empty-room test</p>
+  <div class="fade">
+    <span class="should-chip">${s.name}</span>
+    <p class="scenario">${s.test}</p>
+    <div class="opts">${o.map(([k,t],j)=>`<button class="opt ${cur===k?"sel":""}" onclick="pick('${k}')"><span class="lt">${"AB"[j]}</span><span>${t}</span></button>`).join("")}</div>
+    <div class="torn"><button class="link" onclick="pick('u')">${cur==="u"?"✓ ":""}Honestly, I'm not sure.</button></div>
+  </div>`;
+}
+function pick(k){const idx=S.order[S.di];S.tests[idx]=k;
+  document.querySelectorAll(".opt").forEach(b=>b.classList.toggle("sel",b.getAttribute("onclick")===`pick('${k}')`));
+  if(S.di<NS-1){S.di++;setTimeout(render,120);} else setTimeout(afterTest,150);}
+function afterTest(){S.bl=borrowed(S.claims,S.tests); go(S.bl.length?"bridge2":"results");}
+
+function rBridge2(){
+  const n=S.bl.length;
+  return `<div class="bridge fade stack">
+    <p class="kicker">Part 3 · Whose voice?</p>
+    <h1>${n===1?"One should":`${n} shoulds`} didn't survive the <em>empty room</em>.</h1>
+    <p class="muted" style="font-size:17px">You feel ${n===1?"it":"them"}, but with nobody watching you'd let ${n===1?"it":"them"} go. Last step: for each one, whose voice is it in?</p>
+    <div style="padding-top:10px"><button class="btn accent block" onclick="S.qi=0;go('voice')">Let's see</button></div>
+    <button class="link" onclick="S.di=NS-1;go('test')">← back to Part 2</button>
+  </div>`;
+}
+function rVoice(){
+  const i=S.bl[S.qi],s=SH[i],cur=S.src[i];
+  return `${bar(S.qi,S.bl.length)}
+  <p class="kicker">Part 3 · Whose voice?</p>
+  <div class="vcard slim fade"><h2 class="vname">${s.name}</h2><p class="vdesc">When this one nags at you, whose voice is it?</p></div>
+  <div class="c3">${SRC.map(([l,t],k)=>`<button class="${cur===k?"sel":""}" onclick="voice(${k})">${l}<span>${t}</span></button>`).join("")}</div>`;
+}
+function voice(k){S.src[S.bl[S.qi]]=k; if(S.qi<S.bl.length-1){S.qi++;render();} else go("results");}
+
+function back(){
+  if(S.screen==="say"){ if(S.si>0){S.si--;render();} else go("intro"); }
+  else if(S.screen==="test"){ if(S.di>0){S.di--;render();} else go("bridge1"); }
+  else if(S.screen==="voice"){ if(S.qi>0){S.qi--;render();} else go("bridge2"); }
+}
+
+/* ---------- results ---------- */
+function encode(){const bl=borrowed(S.claims,S.tests);return S.claims.join("")+S.tests.join("")+S.src.map((v,i)=>bl.includes(i)&&v!=null?v:"x").join("");}
+function shareLink(){const base=location.href.split("#")[0];let h="p="+encode();if(S.name.trim())h+="&n="+encodeURIComponent(S.name.trim().slice(0,30));return base+"#"+h;}
+function shareText(R){
+  const keep=R.kept.map(r=>r.name), drop=R.bor.map(r=>r.name);
+  return `I took “Should or Want?”.\nShoulds I'd keep with nobody watching: ${keep.length?keep.slice(0,3).join(", "):"none, it turns out"}.\nShoulds I'd quietly drop: ${drop.length?drop.slice(0,3).join(", "):"none 😌"}.\nTry it, and see how we compare → ${shareLink()}`;
+}
+function bucketsHTML(R,mine=true){
+  return ["green","gold","accent","plum","grey"].map(k=>{
+    const items=R.rows.filter(r=>r.bucket===k);
+    if(!items.length) return "";
+    return `<div class="bucket b-${k}"><h4>${BUCKETS[k].t}</h4>${mine?`<p class="d">${BUCKETS[k].d}</p>`:""}
+      <div class="tags">${items.map(r=>`<span class="tag">${r.name}${mine&&k==="accent"&&r.src!=null?`<small>${SRC[r.src][0]}</small>`:""}</span>`).join("")}</div></div>`;
+  }).join("");
+}
+
+function rResults(){
+  const R=compute(S.claims,S.tests,S.src);
+  let gap;
+  if(R.bor.length){const g=R.bor[0];gap=`You ${g.claim===2?"said <b>“I feel this one”</b> about":"sometimes feel"} <b>${g.name}</b>, but with nobody watching you'd let it go.${g.src!=null&&g.src<5?` The voice behind it: <b>${SRC[g.src][0].toLowerCase()}</b>.`:""}`;}
+  else if(R.wants.length) gap=`<b>${R.wants[0].name}</b> isn't a should for you at all. You'd do it anyway. That's a want, and wants are much lighter to carry.`;
+  else gap=`Every should you feel passed the empty-room test. That's rarer than it sounds.`;
+  const sub=R.felt.length?`That's how many of the shoulds you feel would survive if nobody would ever know.`:`You didn't feel many of these at all. Either you've already let a lot go, or some were louder than you admitted.`;
+
+  const max=Math.max(1,...R.srcCount);
+  const srcRows=SRC.map(([l],k)=>({l,n:R.srcCount[k]})).filter(x=>x.n).sort((a,b)=>b.n-a.n)
+    .map(x=>`<div class="row src"><span class="nm">${x.l}</span><div class="bar"><i style="width:${Math.round(x.n/max*100)}%;background:var(--accent)"></i></div><span class="n">${x.n}</span></div>`).join("");
+  const topSrc=R.srcCount.slice(0,5).indexOf(Math.max(...R.srcCount.slice(0,5)));
+
+  const P=[];
+  if(R.bor.length) P.push(`What would actually happen if you stopped carrying <em>${R.bor[0].name.toLowerCase()}</em>? Who, if anyone, would notice?`);
+  if(R.bor.length>1&&R.srcCount[topSrc]>1) P.push(`Most of your borrowed shoulds sound like <em>${SRC[topSrc][0].toLowerCase()}</em>. Which one would you hand back first?`);
+  if(R.wants.length) P.push(`<em>${R.wants[0].name}</em> runs on want, not pressure. Where else could a want do the job a rule is doing now?`);
+  if(R.kept.length) P.push(`<em>${R.kept[0].name}</em> survives the empty room. What does it protect for you?`);
+  if(R.unsure.length) P.push(`You weren't sure about <em>${R.unsure[0].name.toLowerCase()}</em>. What would you need to know to decide?`);
+  P.push(`Is there a should you just let go of for yourself that you still hold other people to?`);
+
+  return `<div class="fade">
+    <div class="hero"><p class="kicker">Your shoulds</p><h2>${headline(R)}</h2>
+      <p style="margin-top:10px">${sub}</p><p class="gapline">${gap}</p></div>
+    ${shared?compareHTML(R):""}
+    <section><h3>Where each should landed</h3><p class="muted small">Based on what you feel compared with what you'd do if nobody would ever know.</p>${bucketsHTML(R)}</section>
+    ${R.bor.length?`<section><h3>Where the borrowed ones came from</h3><p class="muted small">Whose voice your borrowed shoulds are in. Knowing the source makes them easier to keep, renegotiate or hand back.</p><div class="chart">${srcRows}</div></section>`:""}
+    <section><h3>Sit with these</h3><ul class="prompts">${P.slice(0,4).map(p=>`<li>${p}</li>`).join("")}</ul></section>
+    <section class="share">
+      <h3>Share it, or send it to someone you're curious about</h3>
+      <p class="muted small" style="margin:6px 0 10px">Your link carries your results so they can compare after they take it. Nothing is stored on any server.</p>
+      <label class="small muted" for="nm">Your first name (optional)</label>
+      <input id="nm" maxlength="30" placeholder="e.g. Aanya" value="${esc(S.name)}" oninput="S.name=this.value;document.getElementById('pv').textContent=shareText(compute(S.claims,S.tests,S.src))">
+      <div class="preview" id="pv">${esc(shareText(R))}</div>
+      <div class="btnrow"><button class="btn" onclick="copyText()">Copy text</button><button class="btn ghost" onclick="nativeShare()">Share link</button></div>
+    </section>
+    <div style="text-align:center;margin-top:28px"><button class="link" onclick="start()">Retake from the beginning</button></div>
+  </div>${foot()}`;
+}
+
+function compareHTML(R){
+  const them=shared,TR=compute(them.claims,them.tests,them.src);
+  let same=0,both=0;const diffs=[];
+  SH.forEach((s,i)=>{const a=S.tests[i],b=them.tests[i];if(a==="u"||b==="u")return;both++;a===b?same++:diffs.push(i);});
+  const pct=both?Math.round(same/both*100):0, nm=them.name?esc(them.name):"They";
+  const sharedKeep=R.kept.filter(r=>TR.kept.some(t=>t.id===r.id)).map(r=>r.name);
+  const pick3=shuffle(diffs.length).slice(0,3).map(k=>diffs[k]);
+  return `<section class="compare" style="margin-top:0">
+    <p class="kicker">You & ${them.name?esc(them.name):"your match"}</p>
+    <h3>With nobody watching, you made the same call on</h3><div class="big">${pct}%</div><p>of the shoulds you both answered.</p>
+    ${sharedKeep.length?`<p style="margin-top:14px">Shoulds you'd both keep:</p><div class="tags" style="margin-top:8px">${sharedKeep.map(n=>`<span class="tag">${n}</span>`).join("")}</div>`:`<p style="margin-top:14px">None of the shoulds you'd keep overlap. That's a good conversation, not a problem.</p>`}
+    ${pick3.length?`<p style="margin-top:18px">Conversation starters, from where you differ:</p>${pick3.map(i=>`<div class="diff"><b>${SH[i].name}</b>You ${TEST_LABEL[S.tests[i]]}.<br>${nm} ${TEST_LABEL[them.tests[i]]}.</div>`).join("")}`:""}
+  </section>`;
+}
+
+function rShared(){
+  const R=compute(shared.claims,shared.tests,shared.src), nm=shared.name?esc(shared.name):"Someone";
+  return `<div class="fade stack">
+    <p class="kicker">Should or Want?</p>
+    <h1>${nm} found out which of their shoulds are actually <em>theirs</em>.</h1>
+    <div class="hero" style="margin:8px 0 0"><p class="kicker">${shared.name?nm+"'s":"Their"} shoulds</p><h2>${headline(R)}</h2></div>
+    ${bucketsHTML(R,false)}
+    <p class="muted" style="font-size:17px">Take it yourself (about 4 minutes) and see which shoulds you'd both keep, and which only one of you would drop.</p>
+    <button class="btn accent block" onclick="start()">See how we compare →</button>
+    <p class="small muted" style="text-align:center">No sign-up · Nothing leaves your browser</p>
+  </div>${foot()}`;
+}
+
+function foot(){return `<footer>Should or Want? · a small tool about knowing yourself honestly · <a href="/">More tools</a></footer>`;}
+
+/* ---------- share helpers ---------- */
+function toast(m){const t=document.getElementById("toast");t.textContent=m;t.classList.add("on");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("on"),1800);}
+async function copyText(){
+  const txt=shareText(compute(S.claims,S.tests,S.src));
+  try{await navigator.clipboard.writeText(txt);toast("Copied. Paste it anywhere.");}
+  catch(e){const ta=document.createElement("textarea");ta.value=txt;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");toast("Copied");}catch(_){toast("Couldn't copy. Select the text above.");}ta.remove();}
+}
+async function nativeShare(){
+  const url=shareLink();
+  if(navigator.share){try{await navigator.share({title:"Should or Want?",text:"Which of your shoulds are actually yours? Here are mine:",url});}catch(e){}}
+  else{try{await navigator.clipboard.writeText(url);toast("Link copied");}catch(e){prompt("Copy this link:",url);}}
+}
+
+/* ---------- router ---------- */
+function render(){$app.innerHTML={intro:rIntro,say:rSay,bridge1:rBridge1,test:rTest,bridge2:rBridge2,voice:rVoice,results:rResults,shared:rShared}[S.screen]();}
+function parseHash(){
+  const h=new URLSearchParams(location.hash.slice(1)),p=h.get("p");
+  if(!p||!new RegExp(`^[012]{${NS}}[kdu]{${NS}}[0-5x]{${NS}}$`).test(p))return null;
+  return {name:(h.get("n")||"").slice(0,30),claims:[...p.slice(0,NS)].map(Number),tests:[...p.slice(NS,2*NS)],src:[...p.slice(2*NS)].map(c=>c==="x"?null:Number(c))};
+}
+document.addEventListener("keydown",e=>{
+  if(e.target.tagName==="INPUT")return;
+  if(S.screen==="say"&&["1","2","3"].includes(e.key))claim(3-Number(e.key));
+  if(S.screen==="test"){const f=S.flip[S.order[S.di]];
+    if(e.key==="1"||e.key.toLowerCase()==="a")pick(f?"d":"k");
+    if(e.key==="2"||e.key.toLowerCase()==="b")pick(f?"k":"d");}
+  if(S.screen==="voice"&&["1","2","3","4","5","6"].includes(e.key))voice(Number(e.key)-1);
+  if(e.key==="Backspace"||e.key==="ArrowLeft")back();
+});
+shared=parseHash();
+if(shared){S.screen="shared";history.replaceState(null,"",location.pathname+location.search);}
+render();
+</script>
+</body>
+</html>
